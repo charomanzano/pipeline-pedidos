@@ -1,0 +1,23 @@
+# Secretos: nunca al repo
+.env
+
+# Datos: van al lake (MinIO), no a Git
+data/
+*.parquet
+*.csv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# dbt
+dbt/target/
+dbt/logs/
+
+# Editor / SO
+.vscode/
+.idea/
+.DS_Store
