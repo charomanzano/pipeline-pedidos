@@ -1,0 +1,24 @@
+services:
+  minio:
+    image: pgsty/minio:latest
+    container_name: minio
+    command: server /data --console-address ":9001"
+    env_file: ../.env          # le pasa MINIO_ROOT_USER y _PASSWORD
+    ports:
+      - "9000:9000"            # API (lo que usa Python)
+      - "9001:9001"            # consola web
+    volumes:
+      - minio_data:/data       # los datos sobreviven a un "down"
+
+  postgres:
+    image: postgres:16
+    container_name: postgres
+    env_file: ../.env          # POSTGRES_USER, _PASSWORD, _DB
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+volumes:
+  minio_data:
+  pg_data:
